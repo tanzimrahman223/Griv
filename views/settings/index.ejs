@@ -1,0 +1,48 @@
+<%- include('../partials/head', { title, description }) %>
+<%- include('../partials/nav') %>
+    <main id="main-content" class="container app-container page-shell">
+      <header class="page-heading"><p class="eyebrow">Account</p><h1>Settings</h1><p class="text-secondary">Your identity, security, training setup, and notifications.</p></header>
+      <%- include('../partials/form-errors', { errors }) %>
+
+      <section class="settings-grid">
+        <form method="post" action="/settings/profile" class="surface-card settings-card <%= activeSection === 'profile' ? 'settings-card-active' : '' %>">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>"><div><p class="eyebrow">Profile</p><h2>Personal details</h2></div>
+          <div><label class="form-label" for="settings-first-name">First name</label><input class="form-control" id="settings-first-name" name="firstName" value="<%= values.firstName ?? user.first_name %>" maxlength="100" required></div>
+          <div><label class="form-label" for="settings-last-name">Last name</label><input class="form-control" id="settings-last-name" name="lastName" value="<%= values.lastName ?? user.last_name %>" maxlength="100" required></div>
+          <div><label class="form-label" for="settings-email">Email</label><input class="form-control" id="settings-email" value="<%= user.email %>" disabled><div class="form-text">Email changes are not supported yet.</div></div>
+          <div><label class="form-label" for="settings-timezone">Timezone</label><select class="form-select" id="settings-timezone" name="timezone" required><% timezones.forEach((timezone) => { %><option value="<%= timezone %>" <%= (values.timezone ?? user.timezone) === timezone ? 'selected' : '' %>><%= timezone.replaceAll('_', ' ') %></option><% }) %></select></div>
+          <button class="btn btn-primary" type="submit">Save profile</button>
+        </form>
+
+        <form method="post" action="/settings/password" class="surface-card settings-card <%= activeSection === 'password' ? 'settings-card-active' : '' %>">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>"><div><p class="eyebrow">Security</p><h2>Change password</h2></div>
+          <div><label class="form-label" for="current-password">Current password</label><input class="form-control" id="current-password" name="currentPassword" type="password" autocomplete="current-password" required></div>
+          <div><label class="form-label" for="new-password">New password</label><input class="form-control" id="new-password" name="newPassword" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></div>
+          <div><label class="form-label" for="confirm-password">Confirm new password</label><input class="form-control" id="confirm-password" name="passwordConfirmation" type="password" autocomplete="new-password" required></div>
+          <button class="btn btn-secondary" type="submit">Change password</button>
+        </form>
+
+        <form method="post" action="/settings/notifications" class="surface-card settings-card <%= activeSection === 'notifications' ? 'settings-card-active' : '' %>">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>"><div><p class="eyebrow">Accountability</p><h2>Email notifications</h2><p class="text-secondary">These apply only when an accepted partner exists.</p></div>
+          <label class="settings-toggle"><span><strong>Completed workouts</strong><small>Email your partner after verified completion.</small></span><input type="checkbox" name="completionEmails" <%= user.completion_emails_enabled !== false ? 'checked' : '' %>></label>
+          <label class="settings-toggle"><span><strong>Missed workouts</strong><small>Email your partner after a scheduled day is missed.</small></span><input type="checkbox" name="missedEmails" <%= user.missed_emails_enabled !== false ? 'checked' : '' %>></label>
+          <button class="btn btn-secondary" type="submit">Save email preferences</button>
+        </form>
+        <form method="post" action="/settings/privacy" class="surface-card settings-card <%= activeSection === 'privacy' ? 'settings-card-active' : '' %>">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <div><p class="eyebrow">Location privacy</p><h2>Sample retention</h2><p>Detailed workout samples are removed automatically after this period. Workout dates, duration, status, and completion remain.</p></div>
+          <div><label class="form-label" for="retention-days">Keep detailed samples for</label><select class="form-select" id="retention-days" name="retentionDays"><% [30, 90, 180, 365].forEach((days) => { %><option value="<%= days %>" <%= Number(values.retentionDays ?? user.location_sample_retention_days ?? 90) === days ? 'selected' : '' %>><%= days %> days</option><% }) %></select></div>
+          <button class="btn btn-secondary" type="submit">Save retention</button>
+          <a class="settings-link" href="/location-data"><span><strong>Stored workout locations</strong><small>View or delete individual samples.</small></span><span aria-hidden="true">→</span></a>
+        </form>
+
+        <section class="surface-card settings-card"><div><p class="eyebrow">Training setup</p><h2>Configuration</h2></div><a class="settings-link" href="/gym/setup"><span><strong>Gym</strong><small>Edit location and verification radius.</small></span><span aria-hidden="true">→</span></a><a class="settings-link" href="/schedule/edit"><span><strong>Workout schedule</strong><small>Edit required days and durations.</small></span><span aria-hidden="true">→</span></a><a class="settings-link" href="/accountability"><span><strong>Accountability partner</strong><small>Invite, change, or remove your partner.</small></span><span aria-hidden="true">→</span></a></section>
+      </section>
+
+      <form method="post" action="/settings/delete" class="surface-card settings-card danger-zone <%= activeSection === 'deletion' ? 'settings-card-active' : '' %>" data-confirm="Permanently delete your Griv account and all workout data? This cannot be undone.">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>"><div><p class="eyebrow">Danger zone</p><h2>Delete account</h2><p class="text-secondary">Permanently deletes your profile, gym, schedule, workouts, location samples, partner, and notification history.</p></div>
+        <div><label class="form-label" for="delete-password">Current password</label><input class="form-control" id="delete-password" name="currentPassword" type="password" autocomplete="current-password" required></div>
+        <div><label class="form-label" for="confirmation-phrase">Type DELETE MY ACCOUNT</label><input class="form-control" id="confirmation-phrase" name="confirmationPhrase" autocomplete="off" required></div>
+        <button class="btn btn-danger" type="submit">Permanently delete account</button>
+      </form>
+    </main><%- include('../partials/footer') %>

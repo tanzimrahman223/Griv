@@ -1,0 +1,39 @@
+<%- include('../partials/head', { title, description }) %>
+<%- include('../partials/nav') %>
+    <main id="main-content" class="container app-container page-shell">
+      <header class="page-heading">
+        <p class="eyebrow">Performance</p><h1>Workout history</h1>
+        <p class="text-secondary">Your verified training record, shown in your local timezone.</p>
+      </header>
+      <section class="history-stats" aria-label="Workout statistics">
+        <% const stats = history.statistics; %>
+        <article class="metric-card"><span>Current streak</span><strong><%= stats.currentStreak %></strong><small>scheduled workouts</small></article>
+        <article class="metric-card"><span>Longest streak</span><strong><%= stats.longestStreak %></strong><small>scheduled workouts</small></article>
+        <article class="metric-card"><span>This week</span><strong><%= stats.completedThisWeek %></strong><small>completed</small></article>
+        <article class="metric-card"><span>This month</span><strong><%= stats.completedThisMonth %></strong><small>completed</small></article>
+        <article class="metric-card"><span>Completion</span><strong><%= stats.completionPercentage %>%</strong><small>required days</small></article>
+        <article class="metric-card"><span>Verified time</span><strong><%= stats.totalVerifiedMinutes %></strong><small>minutes</small></article>
+      </section>
+      <nav class="history-filters" aria-label="Filter workout history">
+        <a class="filter-chip <%= !history.selectedStatus ? 'active' : '' %>" href="/history">All</a>
+        <% history.filters.forEach((status) => { %><a class="filter-chip <%= history.selectedStatus === status ? 'active' : '' %>" href="/history?status=<%= status %>"><%= status[0].toUpperCase() + status.slice(1) %></a><% }) %>
+      </nav>
+      <% if (!history.sessions.length) { %>
+        <section class="surface-card empty-state"><h2>No workouts found</h2><p>Your workouts will appear here after you check in.</p></section>
+      <% } else { %>
+        <div class="history-table-wrap"><table class="history-table">
+          <thead><tr><th>Date</th><th>Plan</th><th>Minutes</th><th>Status</th><th>Start</th><th>Completed</th><th>Gym</th></tr></thead>
+          <tbody><% history.sessions.forEach((session) => { %><tr>
+            <td data-label="Date"><strong><%= session.dateLabel %></strong></td><td data-label="Plan"><%= session.scheduleLabel %></td>
+            <td data-label="Minutes"><%= session.verifiedMinutes %> / <%= session.required_minutes %></td>
+            <td data-label="Status"><span class="status-badge status-<%= session.status %>"><%= session.statusLabel %></span></td>
+            <td data-label="Start"><%= session.startLabel %></td><td data-label="Completed"><%= session.completionLabel %></td><td data-label="Gym"><%= session.gymLabel %></td>
+          </tr><% }) %></tbody>
+        </table></div>
+        <% if (history.pagination.totalPages > 1) { %><nav class="pagination-row" aria-label="History pages">
+          <% if (history.pagination.hasPrevious) { %><a class="btn btn-secondary" href="/history?page=<%= history.pagination.previous %><%= history.selectedStatus ? '&status=' + history.selectedStatus : '' %>">Previous</a><% } else { %><span></span><% } %>
+          <span>Page <%= history.pagination.page %> of <%= history.pagination.totalPages %></span>
+          <% if (history.pagination.hasNext) { %><a class="btn btn-secondary" href="/history?page=<%= history.pagination.next %><%= history.selectedStatus ? '&status=' + history.selectedStatus : '' %>">Next</a><% } %>
+        </nav><% } %>
+      <% } %>
+    </main><%- include('../partials/footer') %>

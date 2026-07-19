@@ -1,0 +1,18 @@
+<%- include('../partials/head', { title, description }) %>
+<%- include('../partials/nav') %>
+<main id="main-content" class="container app-container completion-page">
+  <section class="completion-card" aria-labelledby="completion-title">
+    <div class="completion-mark" aria-hidden="true"><span>✓</span></div>
+    <p class="eyebrow text-success">WORKOUT VERIFIED</p>
+    <h1 id="completion-title">Work complete.</h1>
+    <p class="completion-lede">You showed up, stayed, and met the standard.</p>
+    <dl class="completion-metrics">
+      <div><dt>VERIFIED DURATION</dt><dd><%= completion.duration %></dd></div>
+      <div><dt>DATE</dt><dd><%= completion.date %></dd></div>
+      <div><dt>GYM</dt><dd><%= completion.gymName %></dd></div>
+      <div><dt>CURRENT STREAK</dt><dd><%= completion.streak %> workouts</dd></div>
+    </dl>
+    <a class="btn btn-primary btn-lg" href="/dashboard">Return to dashboard</a>
+  </section>
+</main>
+<%- include('../partials/footer') %>

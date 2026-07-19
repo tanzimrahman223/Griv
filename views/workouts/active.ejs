@@ -1,0 +1,16 @@
+<%- include('../partials/head', { title, description }) %>
+<%- include('../partials/nav') %>
+<main id="main-content" class="container app-container workout-page">
+  <header class="workout-header"><div><p class="eyebrow">VERIFIED WORKOUT</p><h1><%= workout.state.gymName %></h1><p><%= workout.state.gymAddress %></p></div><span class="session-state status-<%= workout.state.status %>"><%= workout.state.status.toUpperCase() %></span></header>
+  <section class="timer-panel">
+    <div class="geofence-banner is-<%= workout.state.geofenceStatus %>" id="geofence-banner" role="status" aria-live="assertive"><span></span><div><strong id="geofence-title"><%= workout.state.geofenceStatus === 'inside' ? 'Inside gym · time verifying' : 'Verification paused' %></strong><p id="geofence-message">The server counts only short intervals between valid in-gym samples.</p></div></div>
+    <div class="timer-display"><p class="metric-label">VERIFIED TIME</p><strong id="verified-time"><%= workout.state.verifiedDisplay %></strong><span>Required · <b id="required-time"><%= workout.state.requiredDisplay %></b></span></div>
+    <div class="workout-progress"><div><span>PROGRESS</span><strong id="progress-label"><%= workout.state.progressPercentage %>%</strong></div><progress id="workout-progress" max="100" value="<%= workout.state.progressPercentage %>"><%= workout.state.progressPercentage %>%</progress></div>
+    <% if (workout.state.isActive) { %>
+      <div id="workout-tracker" data-session-id="<%= workout.state.id %>" data-csrf="<%= csrfToken %>"><p class="tracking-warning"><strong>Location is sampled only while this active page is open</strong>, approximately every 30 seconds, to verify you remain inside the gym. Griv does not track in the background. Closing the tab or locking the phone pauses browser sampling; gaps longer than 45 seconds do not count.</p></div>
+      <form method="post" action="/workouts/<%= workout.state.id %>/abandon" class="abandon-form" data-confirm="Abandon this workout? Verified progress will not count as completed."><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-danger" type="submit">Abandon workout</button></form>
+    <% } else { %><a class="btn btn-secondary" href="/dashboard">Return to dashboard</a><% } %>
+  </section>
+</main>
+<script src="/js/activeWorkout.js" defer></script>
+<%- include('../partials/footer') %>

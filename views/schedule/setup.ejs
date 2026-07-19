@@ -1,0 +1,18 @@
+<%- include('../partials/head', { title, description }) %>
+<%- include('../partials/nav') %>
+<main id="main-content" class="container app-container schedule-setup-page">
+  <header class="setup-header"><p class="eyebrow">WEEKLY STANDARD</p><h1><%= isEdit ? 'Edit your schedule.' : 'Choose your days.' %></h1><p>Select at least one required workout day and set the minimum time you must complete.</p></header>
+  <%- include('../partials/form-errors', { errors }) %>
+  <form method="post" action="/schedule" class="schedule-form" novalidate>
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <fieldset><legend class="visually-hidden">Required workout days and durations</legend><div class="schedule-editor">
+      <% schedule.forEach((day) => { %><article class="schedule-editor-day <%= day.isActive ? 'is-required' : '' %>">
+        <div class="day-toggle"><div><span><%= day.name.slice(0, 3).toUpperCase() %></span><h2><%= day.name %></h2></div><label class="switch"><input type="checkbox" name="required_<%= day.weekday %>" <%= day.isActive ? 'checked' : '' %>><span class="switch-track" aria-hidden="true"></span><span class="visually-hidden">Require workout on <%= day.name %></span></label></div>
+        <label class="form-label" for="minutes_<%= day.weekday %>">Minimum duration</label><div class="duration-input"><input class="form-control" type="number" id="minutes_<%= day.weekday %>" name="minutes_<%= day.weekday %>" min="15" max="180" step="5" value="<%= day.requiredMinutes %>" required><span>minutes</span></div>
+      </article><% }) %>
+    </div></fieldset>
+    <button class="btn btn-primary btn-lg w-100" type="submit"><%= isEdit ? 'Save schedule changes' : 'Save weekly schedule' %></button>
+  </form>
+</main>
+<script src="/js/scheduleSetup.js" defer></script>
+<%- include('../partials/footer') %>

@@ -1,0 +1,17 @@
+<%- include('../partials/head', { title, description }) %>
+<%- include('../partials/nav') %>
+<main id="main-content" class="container app-container auth-page">
+  <section class="auth-card" aria-labelledby="login-title">
+    <p class="eyebrow">WELCOME BACK</p>
+    <h1 id="login-title" class="auth-heading">Continue the work.</h1>
+    <p class="auth-intro">New to Griv? <a href="/register">Create an account</a>.</p>
+    <%- include('../partials/form-errors', { errors }) %>
+    <form method="post" action="/login" novalidate>
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <%- include('../partials/form-input', { errors, id: 'email', name: 'email', label: 'Email', type: 'email', value: values.email, autocomplete: 'email', maxlength: 320, required: true, wrapperClass: 'mb-3' }) %>
+      <%- include('../partials/form-input', { errors, id: 'password', name: 'password', label: 'Password', type: 'password', value: '', autocomplete: 'current-password', maxlength: 128, required: true, wrapperClass: 'mb-4' }) %>
+      <button class="btn btn-primary w-100" type="submit" data-loading-label="Logging in…">Log in</button>
+    </form>
+  </section>
+</main>
+<%- include('../partials/footer') %>

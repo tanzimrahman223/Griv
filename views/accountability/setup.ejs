@@ -1,0 +1,14 @@
+<%- include('../partials/head', { title, description }) %>
+<%- include('../partials/nav') %>
+    <main id="main-content" class="container app-container page-shell narrow-shell">
+      <header class="page-heading"><p class="eyebrow">Accountability</p><h1>Your partner</h1><p class="text-secondary">One person who knows whether you showed up.</p></header>
+      <%- include('../partials/form-errors', { errors }) %>
+      <% if (partner) { %><section class="surface-card partner-summary"><div><span class="eyebrow">Current partner</span><h2><%= partner.name %></h2><p><%= partner.email %></p></div><span class="status-badge status-<%= partner.invitation_status %>"><%= partner.invitation_status %></span></section><% } %>
+      <form method="post" action="/accountability" class="surface-card form-card">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <div class="mb-3"><label class="form-label" for="partner-name">Name</label><input class="form-control" id="partner-name" name="name" value="<%= values.name %>" maxlength="200" required></div>
+        <div class="mb-4"><label class="form-label" for="partner-email">Email</label><input class="form-control" id="partner-email" name="email" type="email" value="<%= values.email %>" maxlength="320" required><div class="form-text">They do not need a Griv account.</div></div>
+        <button class="btn btn-primary" type="submit"><%= partner ? 'Change partner and invite' : 'Send invitation' %></button>
+      </form>
+      <% if (partner) { %><div class="partner-actions"><form method="post" action="/accountability/resend"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-secondary" type="submit">Send again</button></form><form method="post" action="/accountability/remove" data-confirm="Remove this accountability partner? They will stop receiving workout updates."><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-danger" type="submit">Remove partner</button></form></div><% } %>
+    </main><%- include('../partials/footer') %>

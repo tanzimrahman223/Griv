@@ -1,0 +1,22 @@
+<%- include('../partials/head', { title, description }) %>
+<%- include('../partials/nav') %>
+<main id="main-content" class="container app-container auth-page">
+  <section class="auth-card" aria-labelledby="register-title">
+    <p class="eyebrow">CREATE ACCOUNT</p>
+    <h1 id="register-title" class="auth-heading">Set your standard.</h1>
+    <p class="auth-intro">Already training with Griv? <a href="/login">Log in</a>.</p>
+    <%- include('../partials/form-errors', { errors }) %>
+    <form method="post" action="/register" novalidate>
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="row g-3">
+        <%- include('../partials/form-input', { errors, id: 'firstName', name: 'firstName', label: 'First name', type: 'text', value: values.firstName, autocomplete: 'given-name', maxlength: 100, required: true, wrapperClass: 'col-sm-6' }) %>
+        <%- include('../partials/form-input', { errors, id: 'lastName', name: 'lastName', label: 'Last name', type: 'text', value: values.lastName, autocomplete: 'family-name', maxlength: 100, required: true, wrapperClass: 'col-sm-6' }) %>
+        <%- include('../partials/form-input', { errors, id: 'email', name: 'email', label: 'Email', type: 'email', value: values.email, autocomplete: 'email', maxlength: 320, required: true, wrapperClass: 'col-12' }) %>
+        <%- include('../partials/form-input', { errors, id: 'password', name: 'password', label: 'Password', type: 'password', value: '', autocomplete: 'new-password', minlength: 12, maxlength: 128, required: true, help: '12–128 characters with uppercase, lowercase, and a number.', wrapperClass: 'col-12' }) %>
+        <%- include('../partials/form-input', { errors, id: 'passwordConfirmation', name: 'passwordConfirmation', label: 'Confirm password', type: 'password', value: '', autocomplete: 'new-password', minlength: 12, maxlength: 128, required: true, wrapperClass: 'col-12' }) %>
+        <div class="col-12"><button class="btn btn-primary w-100" type="submit" data-loading-label="Creating account…">Create account</button></div>
+      </div>
+    </form>
+  </section>
+</main>
+<%- include('../partials/footer') %>

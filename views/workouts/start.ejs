@@ -1,0 +1,25 @@
+<%- include('../partials/head', { title, description }) %>
+<%- include('../partials/nav') %>
+<main id="main-content" class="container app-container checkin-page">
+  <header class="setup-header"><p class="eyebrow">VERIFIED CHECK-IN</p><h1>Prove you showed up.</h1><p>Griv needs temporary access to your precise location. Your workout can start only after the server verifies that you are inside your selected gym radius.</p></header>
+  <% if (errors.length) { %><div class="alert alert-danger" role="alert"><% errors.forEach((error) => { %><p class="mb-0"><%= error.msg %></p><% }) %></div><% } %>
+
+  <% if (!context.eligible) { %>
+    <section class="checkin-blocker"><p class="eyebrow text-warning">CHECK-IN UNAVAILABLE</p><h2><%= context.blocker %></h2><% if (context.blockerCode === 'MISSING_GYM') { %><a class="btn btn-secondary" href="/gym/setup">Set up gym</a><% } %><% if (context.blockerCode === 'MISSING_SCHEDULE') { %><a class="btn btn-secondary" href="/schedule/setup">Create schedule</a><% } %><% if (context.blockerCode === 'ACTIVE_SESSION_EXISTS') { %><a class="btn btn-secondary" href="/dashboard">Return to dashboard</a><% } %></section>
+  <% } else { %>
+    <section class="checkin-card">
+      <div class="checkin-summary"><div><p class="metric-label">GYM</p><strong><%= context.gym.name %></strong><span><%= context.gym.address %></span></div><div><p class="metric-label">REQUIRED TIME</p><strong><%= context.todaySchedule.required_minutes %> min</strong><span>Today · <%= context.date %></span></div></div>
+      <div id="location-status" class="location-status" role="status" aria-live="polite"><span class="location-indicator"></span><div><strong>Location not checked</strong><p>Allow location access to verify your check-in.</p></div></div>
+      <form method="post" action="/workouts/start" id="checkin-form" data-gym-latitude="<%= context.gym.latitude %>" data-gym-longitude="<%= context.gym.longitude %>" data-gym-radius="<%= context.gym.verification_radius_meters %>" data-max-accuracy="<%= context.maxAccuracyMeters %>">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <input type="hidden" name="latitude" id="checkin-latitude">
+        <input type="hidden" name="longitude" id="checkin-longitude">
+        <input type="hidden" name="accuracy" id="checkin-accuracy">
+        <div class="checkin-actions"><button class="btn btn-secondary" type="button" id="request-location">Check my location</button><button class="btn btn-primary" type="submit" id="start-workout" data-loading-label="Starting workout…" disabled>Begin workout</button></div>
+      </form>
+      <p class="privacy-note"><strong>Why location is needed:</strong> Griv sends your coordinates and browser accuracy to the server to confirm you are inside your selected gym radius. Collection begins only when you press the location check button. It continues only on the active workout page; Griv does not track location in the background.</p>
+    </section>
+  <% } %>
+</main>
+<script src="/js/checkIn.js" defer></script>
+<%- include('../partials/footer') %>

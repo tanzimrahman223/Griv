@@ -1,0 +1,7 @@
+<%- include('../partials/head', { title, description }) %>
+<%- include('../partials/nav') %>
+    <main id="main-content" class="container app-container public-invitation">
+      <section class="surface-card"><p class="eyebrow">Griv accountability</p><h1>Show up for <%= invitation.ownerFirstName %>.</h1><p class="text-secondary">You were invited to receive updates when their scheduled workouts are completed or missed.</p>
+        <% if (invitation.status === 'pending') { %><div class="invitation-actions"><form method="post" action="/accountability/invitations/<%= token %>/accept"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-primary" type="submit">Accept</button></form><form method="post" action="/accountability/invitations/<%= token %>/decline"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-secondary" type="submit">Decline</button></form></div><% } else { %><p class="status-badge">Invitation <%= invitation.status %></p><% } %>
+      </section>
+    </main><%- include('../partials/footer') %>

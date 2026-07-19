@@ -1,0 +1,6 @@
+node_modules/
+coverage/
+work/
+outputs/
+site/
+package-lock.json

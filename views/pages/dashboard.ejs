@@ -1,0 +1,53 @@
+<%- include('../partials/head', { title, description }) %>
+<%- include('../partials/nav') %>
+<main id="main-content" class="container app-container dashboard-page">
+  <header class="dashboard-header">
+    <div><p class="eyebrow">TRAINING OVERVIEW</p><h1><%= dashboard.greeting %></h1></div>
+    <p class="dashboard-date"><%= dashboard.today.date %></p>
+  </header>
+
+  <% if (!dashboard.gym || !dashboard.hasSchedule) { %>
+    <section class="setup-stack" aria-label="Account setup required">
+      <% if (!dashboard.gym) { %><div class="setup-prompt"><div><p class="eyebrow text-warning">SETUP REQUIRED</p><h2>Select your gym.</h2><p>Choose the location Griv will use to verify your workouts.</p><a href="/gym/setup">Set up gym →</a></div><span class="setup-index">01</span></div><% } %>
+      <% if (!dashboard.hasSchedule) { %><div class="setup-prompt"><div><p class="eyebrow text-warning">SETUP REQUIRED</p><h2>Set your training days.</h2><p>Define which days count and how long you need to stay.</p><a href="/schedule/setup">Create schedule →</a></div><span class="setup-index">02</span></div><% } %>
+    </section>
+  <% } %>
+
+  <section class="dashboard-primary" aria-labelledby="today-heading">
+    <article class="today-card status-<%= dashboard.today.status %>">
+      <div class="today-top"><div><p class="eyebrow">TODAY'S REQUIREMENT</p><h2 id="today-heading"><%= dashboard.today.isScheduled ? 'Workout scheduled' : 'No workout scheduled' %></h2></div><span class="status-badge"><%= dashboard.today.statusLabel %></span></div>
+      <div class="today-detail">
+        <div><span class="metric-label">REQUIRED TIME</span><strong><%= dashboard.today.requiredMinutes ? `${dashboard.today.requiredMinutes} min` : '—' %></strong></div>
+        <div><span class="metric-label">STATUS</span><strong><%= dashboard.today.statusLabel %></strong></div>
+      </div>
+      <% if (dashboard.today.action) { %><a class="btn btn-primary workout-action" href="<%= dashboard.today.action.href %>"><%= dashboard.today.action.label %></a><% } else if (dashboard.today.isScheduled && !dashboard.gym) { %><button class="btn btn-primary workout-action" disabled>Select a gym to begin</button><% } %>
+    </article>
+
+    <div class="metric-cards">
+      <article class="metric-card"><p class="metric-label">CURRENT STREAK</p><div><strong><%= dashboard.metrics.currentStreak %></strong><span>scheduled workouts</span></div></article>
+      <article class="metric-card"><p class="metric-label">COMPLETED THIS WEEK</p><div><strong><%= dashboard.metrics.completedThisWeek %>/<%= dashboard.metrics.scheduledThisWeek %></strong><span>workouts</span></div></article>
+      <article class="metric-card weekly-card"><div class="d-flex justify-content-between"><p class="metric-label">WEEKLY COMPLETION</p><strong><%= dashboard.metrics.weeklyPercentage %>%</strong></div><div class="progress-track" role="progressbar" aria-label="Weekly completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<%= dashboard.metrics.weeklyPercentage %>"><span class="progress-<%= dashboard.metrics.weeklyPercentage %>"></span></div></article>
+    </div>
+  </section>
+
+  <section class="dashboard-grid">
+    <article class="dashboard-panel gym-panel">
+      <p class="eyebrow">SELECTED GYM</p>
+      <% if (dashboard.gym) { %><h2><%= dashboard.gym.name %></h2><p><%= dashboard.gym.address %></p><span class="gym-radius">Verification radius · <%= dashboard.gym.verification_radius_meters %>m</span><% } else { %><div class="empty-state"><h2>No gym selected.</h2><p>Your gym is required for location verification.</p></div><% } %>
+    </article>
+    <article class="dashboard-panel schedule-panel">
+      <div class="panel-heading"><div><p class="eyebrow">THIS WEEK</p><h2>Seven-day schedule</h2></div><% if (dashboard.hasSchedule) { %><a href="/schedule/edit">Edit</a><% } %></div>
+      <div class="schedule-strip">
+        <% dashboard.schedule.forEach((day) => { %><div class="schedule-day <%= day.isToday ? 'is-today' : '' %> <%= day.status === 'completed' ? 'is-completed' : '' %>"><span><%= day.day %></span><strong><%= day.requiredMinutes || '—' %></strong><small><%= day.requiredMinutes ? 'MIN' : 'REST' %></small><i aria-label="<%= day.status %>"></i></div><% }) %>
+      </div>
+    </article>
+  </section>
+
+  <section class="dashboard-panel history-panel" aria-labelledby="history-heading">
+    <div class="panel-heading"><div><p class="eyebrow">HISTORY</p><h2 id="history-heading">Recent workouts</h2></div></div>
+    <% if (dashboard.recentSessions.length) { %>
+      <div class="session-list"><% dashboard.recentSessions.forEach((session) => { %><article class="session-row"><div><strong><%= session.date %></strong><span><%= session.gymName %></span></div><div><strong><%= session.verifiedMinutes %>/<%= session.requiredMinutes %> min</strong><span class="session-status status-<%= session.status %>"><%= session.statusLabel %></span></div></article><% }) %></div>
+    <% } else { %><div class="empty-state history-empty"><h3>No workouts yet.</h3><p>Your five most recent sessions will appear here after you begin training.</p></div><% } %>
+  </section>
+</main>
+<%- include('../partials/footer') %>

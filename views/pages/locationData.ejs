@@ -1,0 +1,9 @@
+<%- include('../partials/head', { title, description }) %>
+<%- include('../partials/nav') %>
+<main id="main-content" class="container app-container content-page">
+  <header class="page-header"><p class="eyebrow">PRIVACY CONTROLS</p><h1>Stored workout locations</h1><p>Griv stores samples only when you check in or while an active workout page is open. It does not perform background tracking.</p></header>
+  <section class="surface-card legal-copy"><h2>Why this is collected</h2><p>Coordinates, accuracy, distance from your selected gym, and time are used to verify that eligible workout time happened inside your gym geofence. Detailed coordinates are not shown on ordinary dashboard or history pages.</p></section>
+  <% if (!sessions.length) { %><section class="surface-card empty-state"><h2>No stored samples</h2><p>Your retention cleanup may have removed older details. Workout completion records remain in history.</p></section><% } %>
+  <div class="data-list"><% sessions.forEach((session) => { %><a class="surface-card settings-link" href="/workouts/<%= session.id %>/location-data"><span><strong><%= session.dateLabel %> · <%= session.gym_name || 'Recorded gym' %></strong><small><%= session.sample_count %> sample<%= session.sample_count === 1 ? '' : 's' %> · <%= session.status %></small></span><span aria-hidden="true">→</span></a><% }) %></div>
+</main>
+<%- include('../partials/footer') %>

@@ -1,0 +1,10 @@
+BEGIN;
+DROP TABLE IF EXISTS notification_logs;
+DROP TABLE IF EXISTS accountability_partners;
+DROP TABLE IF EXISTS location_samples;
+DROP TABLE IF EXISTS workout_sessions;
+DROP TABLE IF EXISTS workout_schedules;
+DROP TABLE IF EXISTS gyms;
+DROP TABLE IF EXISTS users;
+DROP FUNCTION IF EXISTS set_updated_at();
+COMMIT;

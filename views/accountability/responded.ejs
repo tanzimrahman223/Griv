@@ -1,0 +1,4 @@
+<%- include('../partials/head', { title, description }) %>
+<%- include('../partials/nav') %>
+    <main id="main-content" class="container app-container public-invitation"><section class="surface-card"><p class="eyebrow">Response recorded</p><h1>Invitation <%= decision %>.</h1><p class="text-secondary"><%= decision === 'accepted' ? 'You will receive accountability updates from Griv.' : 'No workout updates will be sent to you.' %></p></section></main>
+    <%- include('../partials/footer') %>

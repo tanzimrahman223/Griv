@@ -1,0 +1,10 @@
+<%- include('../partials/head', { title, description }) %>
+<%- include('../partials/nav') %>
+<main id="main-content" class="container app-container error-page">
+  <p class="error-code"><%= status %></p>
+  <h1>Something went wrong.</h1>
+  <p class="text-secondary">We could not complete that request. Try again shortly.</p>
+  <% if (requestId) { %><p class="error-reference">Reference: <%= requestId %></p><% } %>
+  <a class="btn btn-secondary" href="/">Return home</a>
+</main>
+<%- include('../partials/footer') %>

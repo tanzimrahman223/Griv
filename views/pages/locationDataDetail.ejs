@@ -1,0 +1,10 @@
+<%- include('../partials/head', { title, description }) %>
+<%- include('../partials/nav') %>
+<main id="main-content" class="container app-container content-page">
+  <header class="page-header"><p class="eyebrow">PRECISE DATA</p><h1><%= workout.dateLabel %></h1><p><%= workout.gym_name || 'Recorded gym' %> · <%= workout.status %></p></header>
+  <div class="alert alert-warning" role="note"><strong>Sensitive detail.</strong> This page intentionally shows precise stored coordinates. Avoid sharing screenshots.</div>
+  <% if (workout.status === 'active') { %><div class="alert alert-warning">Samples cannot be deleted while verification is active. Abandon or complete the workout first.</div><% } %>
+  <% if (!workout.samples.length) { %><section class="surface-card empty-state"><h2>No detailed samples remain</h2><p>The workout outcome is retained without precise coordinates.</p></section><% } %>
+  <div class="sample-list"><% workout.samples.forEach((sample) => { %><article class="surface-card sample-card"><div><strong><%= sample.recordedLabel %></strong><p><%= sample.is_within_geofence ? 'Inside geofence' : 'Outside geofence' %> · accuracy <%= sample.accuracy_meters %> m · distance <%= sample.distance_from_gym_meters %> m</p><code><%= sample.latitude %>, <%= sample.longitude %></code></div><% if (workout.status !== 'active') { %><form method="post" action="/workouts/<%= workout.id %>/location-data/<%= sample.id %>/delete" data-confirm="Delete this precise location sample? The workout record will remain."><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-danger btn-sm" type="submit">Delete sample</button></form><% } %></article><% }) %></div>
+</main>
+<%- include('../partials/footer') %>

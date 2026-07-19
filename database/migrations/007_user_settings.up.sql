@@ -1,0 +1,5 @@
+BEGIN;
+ALTER TABLE users
+  ADD COLUMN completion_emails_enabled BOOLEAN NOT NULL DEFAULT TRUE,
+  ADD COLUMN missed_emails_enabled BOOLEAN NOT NULL DEFAULT TRUE;
+COMMIT;

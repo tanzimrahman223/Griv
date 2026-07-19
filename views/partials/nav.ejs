@@ -1,0 +1,32 @@
+<nav class="navbar border-bottom top-navigation" aria-label="Primary navigation">
+  <div class="container app-container">
+    <a class="navbar-brand wordmark" href="/" aria-label="Griv home">GRIV</a>
+    <div class="d-flex align-items-center gap-2">
+      <% if (currentUser) { %>
+        <div class="desktop-nav-links d-none d-md-flex" aria-label="Account navigation">
+          <a class="nav-login <%= currentPath === '/dashboard' ? 'is-active' : '' %>" href="/dashboard" <%- currentPath === '/dashboard' ? 'aria-current="page"' : '' %>>Today</a>
+          <a class="nav-login <%= currentPath === '/history' ? 'is-active' : '' %>" href="/history" <%- currentPath === '/history' ? 'aria-current="page"' : '' %>>History</a>
+          <a class="nav-login <%= currentPath === '/accountability' ? 'is-active' : '' %>" href="/accountability" <%- currentPath === '/accountability' ? 'aria-current="page"' : '' %>>Partner</a>
+          <a class="nav-login <%= currentPath === '/settings' ? 'is-active' : '' %>" href="/settings" <%- currentPath === '/settings' ? 'aria-current="page"' : '' %>>Settings</a>
+        </div>
+        <span class="nav-user d-none d-sm-inline"><%= currentUser.first_name %></span>
+        <form method="post" action="/logout" class="m-0">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button class="btn btn-secondary btn-sm" type="submit">Log out</button>
+        </form>
+      <% } else { %>
+        <a class="nav-login" href="/login">Log in</a>
+        <a class="btn btn-primary btn-sm" href="/register">Start training</a>
+      <% } %>
+    </div>
+  </div>
+</nav>
+<%- include('messages') %>
+<% if (currentUser) { %>
+  <nav class="mobile-bottom-nav d-md-none" aria-label="Mobile account navigation">
+    <a href="/dashboard" class="<%= currentPath === '/dashboard' ? 'is-active' : '' %>" <%- currentPath === '/dashboard' ? 'aria-current="page"' : '' %>><span aria-hidden="true">TODAY</span><strong>Today</strong></a>
+    <a href="/history" class="<%= currentPath === '/history' ? 'is-active' : '' %>" <%- currentPath === '/history' ? 'aria-current="page"' : '' %>><span aria-hidden="true">LOG</span><strong>History</strong></a>
+    <a href="/accountability" class="<%= currentPath === '/accountability' ? 'is-active' : '' %>" <%- currentPath === '/accountability' ? 'aria-current="page"' : '' %>><span aria-hidden="true">ALLY</span><strong>Partner</strong></a>
+    <a href="/settings" class="<%= currentPath === '/settings' ? 'is-active' : '' %>" <%- currentPath === '/settings' ? 'aria-current="page"' : '' %>><span aria-hidden="true">SET</span><strong>Settings</strong></a>
+  </nav>
+<% } %>

@@ -1,0 +1,7 @@
+<% const inputHelp = typeof help !== 'undefined' ? help : ''; const inputValue = typeof value !== 'undefined' ? value : ''; const fieldError = (errors || []).find((error) => error.path === name); const helpId = inputHelp ? `${id}-help` : ''; const errorId = fieldError ? `${id}-error` : ''; %>
+<div class="form-field <%= typeof wrapperClass !== 'undefined' ? wrapperClass : '' %>">
+  <label class="form-label" for="<%= id %>"><%= label %></label>
+  <input class="form-control <%= fieldError ? 'is-invalid' : '' %>" type="<%= typeof type !== 'undefined' ? type : 'text' %>" id="<%= id %>" name="<%= name %>" value="<%= inputValue %>" <%- typeof autocomplete !== 'undefined' && autocomplete ? `autocomplete="${autocomplete}"` : '' %> <%- typeof maxlength !== 'undefined' && maxlength ? `maxlength="${maxlength}"` : '' %> <%- typeof minlength !== 'undefined' && minlength ? `minlength="${minlength}"` : '' %> <%- typeof required !== 'undefined' && required ? 'required' : '' %> <%- helpId || errorId ? `aria-describedby="${[helpId, errorId].filter(Boolean).join(' ')}"` : '' %> <%- fieldError ? 'aria-invalid="true"' : '' %>>
+  <% if (inputHelp) { %><div id="<%= helpId %>" class="form-text"><%= inputHelp %></div><% } %>
+  <% if (fieldError) { %><div id="<%= errorId %>" class="invalid-feedback"><%= fieldError.msg %></div><% } %>
+</div>
