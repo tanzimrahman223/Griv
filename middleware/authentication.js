@@ -6,7 +6,7 @@ function requireAuthentication(request, response, next) {
 
 function requireGuest(request, response, next) {
   if (!request.isAuthenticated()) return next();
-  return response.redirect('/dashboard');
+  return response.redirect('/goals');
 }
 
 module.exports = { requireAuthentication, requireGuest };

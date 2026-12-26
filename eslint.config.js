@@ -18,5 +18,6 @@ module.exports = [
       eqeqeq: 'error',
     },
   },
+  { files: ['public/js/commitments.js'], languageOptions: { globals: globals.browser } },
   prettier,
 ];

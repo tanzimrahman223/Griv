@@ -3,8 +3,9 @@ function showHome(request, response) {
     response.locals.flash = { type: 'success', message: 'You have been logged out securely.' };
   }
   response.render('pages/home', {
-    title: 'Griv — Earn your distractions',
-    description: 'Gym accountability verified by location and time.',
+    title: 'Griv — Keep your word',
+    description:
+      'Accountability for goals that matter, with verified progress and trusted partners.',
   });
 }
 

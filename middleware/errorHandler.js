@@ -8,7 +8,7 @@ function errorHandler(error, request, response, _next) {
     logger.error('request_failed', {
       requestId: request.requestId,
       method: request.method,
-      path: request.path,
+      path: request.path.replace(/^(\/goals\/invite\/\d+\/)[^/]+$/, '$1[redacted]'),
       errorCode: error.code || 'INTERNAL_ERROR',
       errorName: error.name || 'Error',
     });

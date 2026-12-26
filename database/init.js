@@ -13,6 +13,7 @@ async function initialize() {
   await runSqlFile('migrations/007_user_settings.up.sql');
   await runSqlFile('migrations/008_security_rate_limits.up.sql');
   await runSqlFile('migrations/009_location_privacy.up.sql');
+  await runSqlFile('migrations/010_general_goals.up.sql');
   console.warn('Griv database schema initialized.');
 }
 

@@ -15,7 +15,7 @@ describe('application foundation', () => {
     const response = await request(app).get('/');
 
     expect(response.status).toBe(200);
-    expect(response.text).toContain('Earn your distractions.');
+    expect(response.text).toContain('Your goals.');
     expect(response.text).toContain('Griv');
   });
 

@@ -12,6 +12,7 @@ const migrations = [
   '007_user_settings.up.sql',
   '008_security_rate_limits.up.sql',
   '009_location_privacy.up.sql',
+  '010_general_goals.up.sql',
 ];
 
 function testDatabaseUrl() {

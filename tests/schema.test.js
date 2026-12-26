@@ -1,38 +1,17 @@
-const fs = require('fs');
-const path = require('path');
 const { Pool } = require('pg');
 
 const databaseUrl = process.env.TEST_DATABASE_URL;
 const describeWithDatabase = databaseUrl ? describe : describe.skip;
-const readSql = (name) =>
-  fs.readFileSync(path.join(__dirname, '../database/migrations', name), 'utf8');
-
 describeWithDatabase('PostgreSQL schema constraints', () => {
   const pool = new Pool({ connectionString: databaseUrl });
 
   beforeAll(async () => {
-    await pool.query(readSql('001_initial_schema.down.sql'));
-    await pool.query(readSql('001_initial_schema.up.sql'));
-    await pool.query(readSql('002_gym_radius_limits.up.sql'));
-    await pool.query(readSql('003_workout_schedule_duration_limits.up.sql'));
-    await pool.query(readSql('004_missed_workouts.up.sql'));
-    await pool.query(readSql('005_accountability_invitations.up.sql'));
-    await pool.query(readSql('006_notification_retries.up.sql'));
-    await pool.query(readSql('007_user_settings.up.sql'));
-    await pool.query(readSql('008_security_rate_limits.up.sql'));
-    await pool.query(readSql('009_location_privacy.up.sql'));
+    // The global test setup already applied every migration to the isolated test database.
+    // Clear fixtures without tearing down other suites' schema.
+    await pool.query('TRUNCATE users RESTART IDENTITY CASCADE');
   });
 
   afterAll(async () => {
-    await pool.query(readSql('009_location_privacy.down.sql'));
-    await pool.query(readSql('008_security_rate_limits.down.sql'));
-    await pool.query(readSql('007_user_settings.down.sql'));
-    await pool.query(readSql('006_notification_retries.down.sql'));
-    await pool.query(readSql('005_accountability_invitations.down.sql'));
-    await pool.query(readSql('004_missed_workouts.down.sql'));
-    await pool.query(readSql('003_workout_schedule_duration_limits.down.sql'));
-    await pool.query(readSql('002_gym_radius_limits.down.sql'));
-    await pool.query(readSql('001_initial_schema.down.sql'));
     await pool.end();
   });
 

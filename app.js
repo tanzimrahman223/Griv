@@ -5,6 +5,7 @@ const passport = require('passport');
 const createSessionMiddleware = require('./config/session');
 const configurePassport = require('./config/passport');
 const webRoutes = require('./routes/webRoutes');
+const goalRoutes = require('./routes/goalRoutes');
 const healthRoutes = require('./routes/healthRoutes');
 const authRoutes = require('./routes/authRoutes');
 const gymRoutes = require('./routes/gymRoutes');
@@ -83,6 +84,7 @@ function createApp() {
   app.use(passport.session());
   app.use(exposeViewLocals);
 
+  app.use('/goals', goalRoutes);
   app.use('/', webRoutes);
   app.use('/', authRoutes);
   app.use('/', gymRoutes);
