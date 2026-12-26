@@ -4,7 +4,8 @@ function showHome(request, response) {
   }
   response.render('pages/home', {
     title: 'Griv — Keep your word',
-    description: 'Accountability for goals that matter, with verified progress and trusted partners.',
+    description:
+      'Accountability for goals that matter, with verified progress and trusted partners.',
   });
 }
 

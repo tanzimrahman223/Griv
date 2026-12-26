@@ -12,7 +12,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="shell top-inner">
-<a class="brand" href="/goals">griv<span>.</span></a>
+<a class="brand" href="<%= currentUser?'/goals':'/' %>">griv<span>.</span></a>
 <% if (currentUser) { %>
 <nav aria-label="Primary"><a href="/goals">Today</a><a href="/goals#rankings">Rankings</a><a href="/dashboard">Training</a><a href="/settings">Settings</a></nav>
 <form action="/logout" method="post"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="quiet" type="submit">Log out</button></form>

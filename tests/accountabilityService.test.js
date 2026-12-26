@@ -104,7 +104,9 @@ describe('accountabilityService', () => {
       ...invitation,
       invitation_status: 'accepted',
     });
-    await expect(service.respondToInvitation('a'.repeat(64), 'declined')).rejects.toMatchObject({
+    await expect(
+      service.respondToInvitation('a'.repeat(64), 'declined', new Date('2026-07-18T12:00:00Z')),
+    ).rejects.toMatchObject({
       code: 'ALREADY_RESPONDED',
       status: 409,
     });
