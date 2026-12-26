@@ -4,6 +4,7 @@ const runSqlFile = require('./runSqlFile');
 
 async function rollback() {
   if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL is required');
+  await runSqlFile('migrations/010_general_goals.down.sql');
   await runSqlFile('migrations/009_location_privacy.down.sql');
   await runSqlFile('migrations/008_security_rate_limits.down.sql');
   await runSqlFile('migrations/007_user_settings.down.sql');

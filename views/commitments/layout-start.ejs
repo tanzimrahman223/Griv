@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#121714">
+<title><%= title %></title>
+<link rel="stylesheet" href="/css/commitments.css">
+<script src="/js/commitments.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="shell top-inner">
+<a class="brand" href="/goals">griv<span>.</span></a>
+<% if (currentUser) { %>
+<nav aria-label="Primary"><a href="/goals">Today</a><a href="/goals#rankings">Rankings</a><a href="/dashboard">Training</a><a href="/settings">Settings</a></nav>
+<form action="/logout" method="post"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="quiet" type="submit">Log out</button></form>
+<% } else { %><a href="/login" class="quiet">Log in</a><% } %>
+</div></header>
+<main id="main" class="shell main">
+<% if (flash) { %><div class="notice" role="status"><%= flash.message %></div><% } %>

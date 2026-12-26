@@ -8,3 +8,4 @@
 \ir migrations/007_user_settings.up.sql
 \ir migrations/008_security_rate_limits.up.sql
 \ir migrations/009_location_privacy.up.sql
+\ir migrations/010_general_goals.up.sql

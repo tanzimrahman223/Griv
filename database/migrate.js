@@ -15,6 +15,7 @@ async function adoptInitializedSchema(client, applied, migrationFiles = files) {
   const existing = await client.query(
     `SELECT to_regclass('public.users') IS NOT NULL AS has_users,
             to_regclass('public.security_rate_limits') IS NOT NULL AS has_security,
+            to_regclass('public.griv_goals') IS NOT NULL AS has_general_goals,
             EXISTS (
               SELECT 1 FROM information_schema.columns
               WHERE table_schema = 'public' AND table_name = 'users'
@@ -29,13 +30,14 @@ async function adoptInitializedSchema(client, applied, migrationFiles = files) {
     );
   }
   for (const version of migrationFiles) {
+    if (version.startsWith('010_') && !state.has_general_goals) continue;
     await client.query(
       'INSERT INTO schema_migrations (version) VALUES ($1) ON CONFLICT DO NOTHING',
       [version],
     );
     applied.add(version);
   }
-  logger.warn('database_migration_ledger_adopted', { versions: migrationFiles.length });
+  logger.warn('database_migration_ledger_adopted', { versions: applied.size });
 }
 
 async function migrate() {

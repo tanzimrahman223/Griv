@@ -1,23 +1,11 @@
-<%- include('../partials/head', { title, description }) %>
-<%- include('../partials/nav') %>
-
-<main id="main-content">
-  <section class="hero container app-container">
-    <div class="hero-copy">
-      <p class="eyebrow">GYM ACCOUNTABILITY</p>
-      <h1>Earn your distractions.</h1>
-      <p class="hero-lede">Griv keeps you accountable to your gym schedule by verifying that you showed up and stayed.</p>
-      <a class="btn btn-primary btn-lg" href="/register">Start training</a>
-    </div>
-  </section>
-
-  <section id="foundation" class="container app-container pb-5" aria-labelledby="foundation-title">
-    <div class="surface-card">
-      <p class="eyebrow text-success">FOUNDATION READY</p>
-      <h2 id="foundation-title">Discipline starts with a solid base.</h2>
-      <p class="mb-0 text-secondary">Secure sessions, verified workouts, and progress tracking will be built here—one focused feature at a time.</p>
-    </div>
-  </section>
-</main>
-
-<%- include('../partials/footer') %>
+<%- include('../commitments/layout-start') %>
+<div class="hero" style="padding-top:44px;padding-bottom:30px">
+  <div><p class="eyebrow">ACCOUNTABILITY, NOT JUST MOTIVATION</p><h1 style="font-size:clamp(44px,7vw,84px);max-width:800px">Your goals.<br>Your word.</h1><p class="sub" style="max-width:620px;font-size:20px">Build a system for the things that matter. Verify the work, stay accountable to a real person, and see how consistently you follow through.</p></div>
+  <a class="button primary" href="<%= currentUser?'/goals':'/register' %>"><%= currentUser?'Open Griv':'Get started' %></a>
+</div>
+<section class="stats" aria-label="How Griv works">
+<div class="stat"><h2>Define the action</h2><p>Set your own goal, schedule, deadline, and consequence.</p></div>
+<div class="stat"><h2>Prove the work</h2><p>Use a timer, location, photo, or trusted partner review.</p></div>
+<div class="stat"><h2>Stay accountable</h2><p>Invite a partner and earn ranking points for verified actions.</p></div>
+</section>
+<%- include('../commitments/layout-end') %>

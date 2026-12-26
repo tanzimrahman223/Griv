@@ -8,7 +8,7 @@ function requestLogger(request, response, next) {
     logger.info('http_request', {
       requestId: request.requestId,
       method: request.method,
-      path: request.path,
+      path: request.path.replace(/^(\/goals\/invite\/\d+\/)[^/]+$/, '$1[redacted]'),
       status: response.statusCode,
       durationMs: Number(durationMs.toFixed(2)),
       cfRay: request.get('CF-Ray') || undefined,

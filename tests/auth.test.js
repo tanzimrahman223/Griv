@@ -94,7 +94,7 @@ describe('authentication', () => {
       .send({ ...validRegistration, _csrf: csrfFrom(form) });
 
     expect(response.status).toBe(302);
-    expect(response.headers.location).toBe('/dashboard');
+    expect(response.headers.location).toBe('/goals');
     expect(authService.registerUser).toHaveBeenCalledWith(
       expect.objectContaining({ email: 'ada@example.com' }),
     );
@@ -145,7 +145,7 @@ describe('authentication', () => {
       .send({ email: user.email, password: 'SecureTraining1', _csrf: csrfFrom(form) });
 
     expect(response.status).toBe(302);
-    expect(response.headers.location).toBe('/dashboard');
+    expect(response.headers.location).toBe('/goals');
     expect((await agent.get('/dashboard')).text).toContain('Welcome, Ada.');
   });
 

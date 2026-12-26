@@ -58,7 +58,7 @@ async function register(request, response, next) {
       type: 'success',
       message: 'Account created. Your standard starts now.',
     };
-    return response.redirect('/dashboard');
+    return response.redirect('/goals');
   } catch (error) {
     if (error.code === '23505') {
       return response.status(409).render('auth/register', {
@@ -93,7 +93,7 @@ function login(request, response, next) {
       await regenerateSession(request);
       await logIn(request, user);
       request.session.flash = { type: 'success', message: `Welcome back, ${user.first_name}.` };
-      return response.redirect('/dashboard');
+      return response.redirect('/goals');
     } catch (loginError) {
       return next(loginError);
     }
